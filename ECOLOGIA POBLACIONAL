@@ -1,0 +1,178 @@
+# DATOS
+# -----------------------------
+
+cuadrante <- 1:5
+individuos <- c(5, 7, 6, 9, 4)  # Cambia por tus datos reales
+
+datos <- data.frame(cuadrante, individuos)
+
+# -----------------------------
+# ABUNDANCIA
+# -----------------------------
+
+abundancia_total <- sum(individuos)
+abundancia_total
+
+# -----------------------------
+# MEDIA (X̄)
+# -----------------------------
+
+media <- mean(individuos)
+media
+
+# -----------------------------
+# (X - X̄)
+# -----------------------------
+
+desviacion <- individuos - media
+
+# -----------------------------
+# (X - X̄)^2
+# -----------------------------
+
+desviacion2 <- desviacion^2
+
+# Agregar al dataframe
+datos$desviacion <- desviacion
+datos$desviacion2 <- desviacion2
+
+datos
+
+# -----------------------------
+# VARIANZA
+# -----------------------------
+
+varianza <- var(individuos)
+varianza
+
+# -----------------------------
+# ÍNDICE VARIANZA/MEDIA (Patrón de distribución)
+# -----------------------------
+
+indice_dispersion <- varianza / media
+indice_dispersion
+
+# Interpretación:
+# <1 = distribución uniforme
+# =1 = aleatoria
+# >1 = agregada
+
+# -----------------------------
+# DENSIDAD POBLACIONAL
+# -----------------------------
+
+# Supongamos que cada cuadrante mide 10 m2
+area_cuadrante <- 10
+area_total <- length(individuos) * area_cuadrante
+
+densidad <- abundancia_total / area_total
+densidad
+---------------------------------------------------------
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  # =========================================
+# ANÁLISIS DE Agave lecheguilla
+# =========================================
+
+# -----------------------------
+# 1. INGRESAR DATOS
+# -----------------------------
+
+cuadrante < 1:5
+individuos <- c(5, 7, 6, 9, 4)   # ← CAMBIA POR TUS DATOS REALES
+
+datos <- data.frame(
+  Cuadrante = cuadrante,
+  Individuos = individuos
+)
+
+# -----------------------------
+# 2. CÁLCULOS BÁSICOS
+# -----------------------------
+
+# Abundancia total
+abundancia_total <- sum(datos$Individuos)
+
+# Media (X̄)
+media <- mean(datos$Individuos)
+
+# Desviación
+datos$Desviacion <- datos$Individuos - media
+
+# (X - X̄)^2
+datos$Desviacion2 <- datos$Desviacion^2
+
+# Varianza
+varianza <- var(datos$Individuos)
+
+# Índice de dispersión
+indice_dispersion <- varianza / media
+
+# -----------------------------
+# 3. DENSIDAD POBLACIONAL
+# -----------------------------
+
+area_cuadrante <- 10  # ← CAMBIA según el tamaño real (m²)
+area_total <- length(individuos) * area_cuadrante
+
+densidad <- abundancia_total / area_total
+
+# -----------------------------
+# 4. RESULTADOS EN CONSOLA
+# -----------------------------
+
+cat("Abundancia total:", abundancia_total, "\n")
+cat("Media (X̄):", round(media, 2), "\n")
+cat("Varianza:", round(varianza, 2), "\n")
+cat("Índice de dispersión:", round(indice_dispersion, 2), "\n")
+cat("Densidad (ind/m²):", round(densidad, 3), "\n")
+
+# Interpretación automática
+if(indice_dispersion < 1){
+  cat("Distribución: Uniforme\n")
+} else if(indice_dispersion == 1){
+  cat("Distribución: Aleatoria\n")
+} else {
+  cat("Distribución: Agregada\n")
+}
+
+# -----------------------------
+# 5. TABLA FINAL
+# -----------------------------
+
+print(datos)
+
+# Guardar tabla
+write.csv(datos, "analisis_agave_lechuguilla.csv", row.names = FALSE)
+
+# -----------------------------
+# 6. GRÁFICO BONITO
+# -----------------------------
+
+barplot(datos$Individuos,
+        names.arg = datos$Cuadrante,
+        col = "darkgreen",
+        main = "Distribución de Agave lecheguilla por cuadrante",
+        xlab = "Número de cuadrante",
+        ylab = "Número de individuos")
+
+# Línea de la media
+abline(h = media, col = "red", lwd = 2)
+
+legend("topright",
+       legend = c("Media"),
+       col = "red",
+       lwd = 2)
